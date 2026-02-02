@@ -1,30 +1,52 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
+import { ref } from "vue";
+import ItemInput from "./components/ItemInput.vue";
+import ItemList from "./components/ItemList.vue";
+
+const items = ref([{ id: 1, name: "りんご", quantity: 3, completed: false }]);
+
+// 商品追加
+const addItem = (newItem) => {
+  items.value.push({
+    id: Date.now(),
+    name: newItem.name,
+    quantity: newItem.quantity,
+    completed: false,
+  });
+};
+
+// 完了状態の切り替え
+const toggleComplete = (id) => {
+  const item = items.value.find((i) => i.id === id);
+  if (item) item.completed = !item.completed;
+};
+
+// 商品の削除
+const deleteItem = (id) => {
+  items.value = items.value.filter((i) => i.id !== id);
+};
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="app-container">
+    <h1>🛒 買い物リスト</h1>
+
+    <ItemInput @add-item="addItem" />
+
+    <ItemList
+      :items="items"
+      @toggle-complete="toggleComplete"
+      @delete-item="deleteItem"
+    />
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
 
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+.app-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 </style>
